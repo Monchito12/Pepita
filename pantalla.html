@@ -2,32 +2,14 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>La Pepita</title>
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#F5A800">
 <style>
-  body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;font-family:Arial,sans-serif;color:#333}
-  img{width:120px;height:120px;border-radius:26px}
-  a{margin-top:24px;padding:12px 22px;background:#F5A800;color:#fff;border-radius:10px;text-decoration:none;font-weight:bold}
+  html,body{margin:0;height:100%;background:#fff}
+  iframe{border:0;width:100%;height:100dvh;display:block}
 </style>
 </head>
 <body>
-<img src="icon-192.png" alt="La Pepita">
-<p id="msg">La Pepita</p>
-<a id="enlace" href="pantalla.html">Abrir La Pepita</a>
-<script>
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
-  const comoApp = window.matchMedia('(display-mode: standalone)').matches
-               || window.matchMedia('(display-mode: minimal-ui)').matches
-               || location.search.indexOf('modo=app') !== -1;
-  if (comoApp) {
-    document.getElementById('msg').textContent = 'Abriendo La Pepita…';
-    location.replace('pantalla.html');
-  } else {
-    document.getElementById('msg').textContent = 'Instala esta aplicación desde el menú de Chrome (tres puntos).';
-  }
-</script>
+<iframe src="https://script.google.com/macros/s/AKfycbxKYlNVEA-nEsA45yisRf-NGVRVs7kNiLYGmN_zVJjmkFU-8wJ5rYqAZNlQAYqbctZc/exec" allow="clipboard-write"></iframe>
 </body>
 </html>
