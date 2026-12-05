@@ -16,17 +16,15 @@
 <body>
 <img src="icon-192.png" alt="La Pepita">
 <p id="msg">La Pepita</p>
-<a id="enlace" href="#">Abrir La Pepita</a>
+<a id="enlace" href="pantalla.html">Abrir La Pepita</a>
 <script>
-  const DESTINO = "https://script.google.com/macros/s/AKfycbxKYlNVEA-nEsA45yisRf-NGVRVs7kNiLYGmN_zVJjmkFU-8wJ5rYqAZNlQAYqbctZc/exec";
-  document.getElementById('enlace').href = DESTINO;
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
   const comoApp = window.matchMedia('(display-mode: standalone)').matches
                || window.matchMedia('(display-mode: minimal-ui)').matches
                || location.search.indexOf('modo=app') !== -1;
   if (comoApp) {
     document.getElementById('msg').textContent = 'Abriendo La Pepita…';
-    setTimeout(() => location.replace(DESTINO), 300);
+    location.replace('pantalla.html');
   } else {
     document.getElementById('msg').textContent = 'Instala esta aplicación desde el menú de Chrome (tres puntos).';
   }
