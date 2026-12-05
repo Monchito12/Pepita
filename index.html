@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Pepita</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#F5A800">
+<style>
+  body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;font-family:Arial,sans-serif;color:#333}
+  img{width:120px;height:120px;border-radius:26px}
+  a{margin-top:24px;padding:12px 22px;background:#F5A800;color:#fff;border-radius:10px;text-decoration:none;font-weight:bold}
+</style>
+</head>
+<body>
+<img src="icon-192.png" alt="La Pepita">
+<p>Abriendo La Pepita…</p>
+<a id="enlace" href="#">Abrir</a>
+<script>
+  // === ÚNICA LÍNEA QUE HAY QUE EDITAR: la dirección de tu página de La Pepita ===
+  const DESTINO = "https://script.google.com/macros/s/AKfycbxKYlNVEA-nEsA45yisRf-NGVRVs7kNiLYGmN_zVJjmkFU-8wJ5rYqAZNlQAYqbctZc/exec";
+  // =============================================================================
+  document.getElementById('enlace').href = DESTINO;
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+  if (DESTINO.startsWith('https://')) setTimeout(() => location.replace(DESTINO), 400);
+</script>
+</body>
+</html>
