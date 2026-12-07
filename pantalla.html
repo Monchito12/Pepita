@@ -2,14 +2,20 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>La Pepita</title>
 <style>
-  html,body{margin:0;height:100%;background:#fff}
-  iframe{border:0;width:100%;height:100dvh;display:block}
+  html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#fff}
+  iframe{position:fixed;top:0;left:0;width:100%;height:100%;border:0;display:block}
 </style>
 </head>
 <body>
-<iframe src="https://script.google.com/macros/s/AKfycbxKYlNVEA-nEsA45yisRf-NGVRVs7kNiLYGmN_zVJjmkFU-8wJ5rYqAZNlQAYqbctZc/exec" allow="clipboard-write"></iframe>
+<iframe id="f" src="https://script.google.com/macros/s/AKfycbxKYlNVEA-nEsA45yisRf-NGVRVs7kNiLYGmN_zVJjmkFU-8wJ5rYqAZNlQAYqbctZc/exec" allow="clipboard-write"></iframe>
+<script>
+  function ajustar(){ document.getElementById('f').style.height = window.innerHeight + 'px'; }
+  ajustar();
+  window.addEventListener('resize', ajustar);
+  window.addEventListener('orientationchange', ajustar);
+</script>
 </body>
 </html>
